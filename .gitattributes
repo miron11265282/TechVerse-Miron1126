@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.ico binary
+*.dll binary
+*.syso binary
+*.apk binary
+*.exe binary
+
+# сторонний код не учитывается в статистике языков GitHub
+desktop/vendor/** linguist-vendored
+desktop/internal/webview2/** linguist-vendored
+*.jpg binary
+*.mp3 binary
+# HD-обои и саундтрек создаёт tools/assets/make_assets.py
+web/assets/** linguist-generated

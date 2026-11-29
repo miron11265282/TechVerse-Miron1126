@@ -1,0 +1,5 @@
+// Сборка: gradle assembleRelease (Gradle 8.7+, JDK 17, Android SDK 34).
+// Без Android SDK APK собирает tools/build_apk.py — результат тот же.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}

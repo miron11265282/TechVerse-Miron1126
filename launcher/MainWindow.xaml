@@ -1,0 +1,234 @@
+<Window x:Class="SystemGenerator.Launcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:SystemGenerator.Launcher.Controls"
+        Title="miron1126 TechVerse" Width="1040" Height="620" MinWidth="880" MinHeight="560"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        Background="#07080D" Foreground="White" FontFamily="{StaticResource Ui}"
+        Icon="pack://application:,,,/logo.png" UseLayoutRounding="True">
+
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="38" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+  </WindowChrome.WindowChrome>
+
+  <Window.Triggers>
+    <EventTrigger RoutedEvent="Window.Loaded">
+      <BeginStoryboard>
+        <Storyboard>
+          <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.45" />
+          <!-- плавающие пятна «северного сияния» -->
+          <DoubleAnimation Storyboard.TargetName="Blob1" Storyboard.TargetProperty="X" From="-80" To="140" Duration="0:0:11" AutoReverse="True" RepeatBehavior="Forever" />
+          <DoubleAnimation Storyboard.TargetName="Blob1" Storyboard.TargetProperty="Y" From="-40" To="60" Duration="0:0:7" AutoReverse="True" RepeatBehavior="Forever" />
+          <DoubleAnimation Storyboard.TargetName="Blob2" Storyboard.TargetProperty="X" From="120" To="-100" Duration="0:0:13" AutoReverse="True" RepeatBehavior="Forever" />
+          <DoubleAnimation Storyboard.TargetName="Blob2" Storyboard.TargetProperty="Y" From="40" To="-70" Duration="0:0:9" AutoReverse="True" RepeatBehavior="Forever" />
+          <DoubleAnimation Storyboard.TargetName="Blob3" Storyboard.TargetProperty="X" From="-60" To="90" Duration="0:0:15" AutoReverse="True" RepeatBehavior="Forever" />
+          <DoubleAnimation Storyboard.TargetName="Blob3" Storyboard.TargetProperty="Y" From="60" To="-20" Duration="0:0:8" AutoReverse="True" RepeatBehavior="Forever" />
+          <!-- лёгкое «дыхание» логотипа -->
+          <DoubleAnimation Storyboard.TargetName="LogoScale" Storyboard.TargetProperty="ScaleX" From="1" To="1.06" Duration="0:0:2.2" AutoReverse="True" RepeatBehavior="Forever">
+            <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
+          </DoubleAnimation>
+          <DoubleAnimation Storyboard.TargetName="LogoScale" Storyboard.TargetProperty="ScaleY" From="1" To="1.06" Duration="0:0:2.2" AutoReverse="True" RepeatBehavior="Forever">
+            <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
+          </DoubleAnimation>
+          <DoubleAnimation Storyboard.TargetName="LogoGlow" Storyboard.TargetProperty="Opacity" From="0.35" To="0.9" Duration="0:0:2.2" AutoReverse="True" RepeatBehavior="Forever" />
+        </Storyboard>
+      </BeginStoryboard>
+    </EventTrigger>
+  </Window.Triggers>
+
+  <Grid x:Name="Root" Opacity="0">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="350" />
+    </Grid.ColumnDefinitions>
+
+    <!-- ===== фон: сияние + звёзды ===== -->
+    <Grid Grid.ColumnSpan="2" ClipToBounds="True" IsHitTestVisible="False">
+      <Grid.Background>
+        <RadialGradientBrush Center="0.35,0.3" GradientOrigin="0.35,0.3" RadiusX="0.9" RadiusY="0.9">
+          <GradientStop Color="#141A33" Offset="0" />
+          <GradientStop Color="#07080D" Offset="1" />
+        </RadialGradientBrush>
+      </Grid.Background>
+      <Canvas>
+        <Ellipse Width="520" Height="320" Canvas.Left="40" Canvas.Top="60" Opacity="0.55">
+          <Ellipse.Fill>
+            <RadialGradientBrush>
+              <GradientStop Color="#C01BA1E2" Offset="0" />
+              <GradientStop Color="#001BA1E2" Offset="1" />
+            </RadialGradientBrush>
+          </Ellipse.Fill>
+          <Ellipse.RenderTransform><TranslateTransform x:Name="Blob1" /></Ellipse.RenderTransform>
+          <Ellipse.Effect><BlurEffect Radius="60" /></Ellipse.Effect>
+        </Ellipse>
+        <Ellipse Width="460" Height="300" Canvas.Left="300" Canvas.Top="250" Opacity="0.5">
+          <Ellipse.Fill>
+            <RadialGradientBrush>
+              <GradientStop Color="#C06A00FF" Offset="0" />
+              <GradientStop Color="#006A00FF" Offset="1" />
+            </RadialGradientBrush>
+          </Ellipse.Fill>
+          <Ellipse.RenderTransform><TranslateTransform x:Name="Blob2" /></Ellipse.RenderTransform>
+          <Ellipse.Effect><BlurEffect Radius="70" /></Ellipse.Effect>
+        </Ellipse>
+        <Ellipse Width="380" Height="260" Canvas.Left="560" Canvas.Top="20" Opacity="0.4">
+          <Ellipse.Fill>
+            <RadialGradientBrush>
+              <GradientStop Color="#C0D80073" Offset="0" />
+              <GradientStop Color="#00D80073" Offset="1" />
+            </RadialGradientBrush>
+          </Ellipse.Fill>
+          <Ellipse.RenderTransform><TranslateTransform x:Name="Blob3" /></Ellipse.RenderTransform>
+          <Ellipse.Effect><BlurEffect Radius="70" /></Ellipse.Effect>
+        </Ellipse>
+      </Canvas>
+      <c:Starfield x:Name="Stars" />
+    </Grid>
+
+    <!-- ===== левая часть: логотип, новости, кнопка ===== -->
+    <Grid Grid.Column="0" Margin="44,56,36,34">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <StackPanel Orientation="Horizontal">
+        <Grid Width="96" Height="96" RenderTransformOrigin="0.5,0.5">
+          <Grid.RenderTransform><ScaleTransform x:Name="LogoScale" /></Grid.RenderTransform>
+          <Image x:Name="LogoGlow" Source="pack://application:,,,/logo.png" Opacity="0.5">
+            <Image.Effect><BlurEffect Radius="28" /></Image.Effect>
+          </Image>
+          <Image Source="pack://application:,,,/logo.png" RenderOptions.BitmapScalingMode="HighQuality" />
+        </Grid>
+        <StackPanel Margin="22,4,0,0" VerticalAlignment="Center">
+          <TextBlock Text="miron1126 TechVerse" FontSize="44" FontWeight="Light" />
+          <TextBlock x:Name="VersionText" Text="версия 3.0.0" Foreground="{StaticResource Sub}" FontSize="14" Margin="2,2,0,0" />
+        </StackPanel>
+      </StackPanel>
+
+      <Border Grid.Row="1" Margin="0,28,0,20" Background="#A60E111B" CornerRadius="12" Padding="20,16" VerticalAlignment="Top" MaxWidth="560" HorizontalAlignment="Left">
+        <StackPanel>
+          <TextBlock Text="ЧТО НОВОГО В 4.0" Style="{StaticResource H}" Margin="0,0,0,8" />
+          <TextBlock TextWrapping="Wrap" FontSize="13.5" LineHeight="21" Foreground="#E6FFFFFF">
+            <Run Text="• Аккаунт: вход по почте и через Google, облачные сохранения, таблица лидеров" /><LineBreak />
+            <Run Text="• Легендарки и секретки стали по-настоящему редкими, есть гарантия" /><LineBreak />
+            <Run Text="• 56 новых кастомных прошивок — всего 515 систем" /><LineBreak />
+            <Run Text="• Магазин дня, заказы скупщика, пропуск сезона, промокоды" /><LineBreak />
+            <Run Text="• Новые звуки систем, выбор ника и сложности, проверка обновлений" />
+          </TextBlock>
+        </StackPanel>
+      </Border>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+        <Button x:Name="PlayButton" Style="{StaticResource PlayButton}" Click="Play_Click" Content="ИГРАТЬ" />
+        <StackPanel Margin="22,0,0,0" VerticalAlignment="Center">
+          <TextBlock x:Name="StatusText" Text="Готово к запуску" FontSize="14" />
+          <TextBlock x:Name="GameText" Text="" Foreground="{StaticResource Sub}" FontSize="12" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" MaxWidth="320" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+
+    <!-- ===== правая панель: профиль и настройки ===== -->
+    <Border Grid.Column="1" Background="{StaticResource Panel}" BorderBrush="#1FFFFFFF" BorderThickness="1,0,0,0">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,38,0,0">
+        <StackPanel Margin="22,6,22,22">
+          <!-- профиль -->
+          <Border CornerRadius="12" Padding="16" Background="{StaticResource Panel2}">
+            <StackPanel>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Width="48" Height="48" CornerRadius="24">
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                      <GradientStop Color="#1BA1E2" Offset="0" />
+                      <GradientStop Color="#6A00FF" Offset="1" />
+                    </LinearGradientBrush>
+                  </Border.Background>
+                  <TextBlock x:Name="AvatarText" Text="M" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                  <TextBlock x:Name="NickText" Text="miron1126" FontSize="18" TextTrimming="CharacterEllipsis" />
+                  <TextBlock x:Name="TitleText" Text="ур. 1 · Новичок" Foreground="{StaticResource Sub}" FontSize="12" />
+                </StackPanel>
+              </Grid>
+              <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel>
+                  <TextBlock Text="Баланс" Foreground="{StaticResource Sub}" FontSize="11" />
+                  <TextBlock x:Name="MoneyText" Text="$0" FontSize="20" FontWeight="Light" Foreground="#FFD24A" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="Коллекция" Foreground="{StaticResource Sub}" FontSize="11" />
+                  <TextBlock x:Name="CollectionText" Text="0 / 515" FontSize="20" FontWeight="Light" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Margin="0,10,0,0">
+                  <TextBlock Text="Заработано" Foreground="{StaticResource Sub}" FontSize="11" />
+                  <TextBlock x:Name="EarnedText" Text="$0" FontSize="15" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,10,0,0">
+                  <TextBlock Text="Кредитный рейтинг" Foreground="{StaticResource Sub}" FontSize="11" />
+                  <TextBlock x:Name="RatingText" Text="50 / 100" FontSize="15" />
+                </StackPanel>
+              </Grid>
+              <ProgressBar x:Name="CollectionBar" Height="5" Margin="0,12,0,0" Maximum="515" Value="0" Foreground="{StaticResource Accent}" Background="#26FFFFFF" BorderThickness="0" />
+              <TextBlock x:Name="SavedText" Text="" Foreground="{StaticResource Sub}" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+
+          <TextBlock Text="КАЧЕСТВО ГРАФИКИ" Style="{StaticResource H}" />
+          <WrapPanel x:Name="QualityPanel">
+            <RadioButton Style="{StaticResource Segment}" GroupName="q" Tag="low" Content="Низкое" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="q" Tag="mid" Content="Среднее" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="q" Tag="high" Content="Высокое" />
+          </WrapPanel>
+
+          <TextBlock Text="ЖИВОЙ ФОН" Style="{StaticResource H}" />
+          <WrapPanel x:Name="LivePanel">
+            <RadioButton Style="{StaticResource Segment}" GroupName="l" Tag="off" Content="Выкл" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="l" Tag="aurora" Content="Сияние" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="l" Tag="nebula" Content="Туманность" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="l" Tag="waves" Content="Волны" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="l" Tag="grid" Content="Ретро" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="l" Tag="plasma" Content="Плазма" />
+          </WrapPanel>
+
+          <TextBlock Text="ЭФФЕКТЫ" Style="{StaticResource H}" />
+          <WrapPanel x:Name="FxPanel">
+            <RadioButton Style="{StaticResource Segment}" GroupName="f" Tag="full" Content="Полные" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="f" Tag="low" Content="Умеренные" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="f" Tag="off" Content="Выкл" />
+          </WrapPanel>
+
+          <TextBlock Text="ЗАПУСК" Style="{StaticResource H}" />
+          <CheckBox x:Name="FullscreenBox" Style="{StaticResource Toggle}" Content="Во весь экран" />
+          <CheckBox x:Name="KeepOpenBox" Style="{StaticResource Toggle}" Content="Не закрывать лаунчер" />
+
+          <TextBlock Text="СОХРАНЕНИЯ" Style="{StaticResource H}" />
+          <Button Style="{StaticResource FlatButton}" Click="OpenSaves_Click" Content="Открыть папку сохранений" />
+          <Button Style="{StaticResource FlatButton}" Click="Backup_Click" Content="Сделать резервную копию" />
+          <Button Style="{StaticResource FlatButton}" Click="Refresh_Click" Content="Обновить профиль" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <!-- ===== заголовок окна ===== -->
+    <Grid Grid.ColumnSpan="2" Height="38" VerticalAlignment="Top">
+      <TextBlock Text="miron1126 TechVerse · Лаунчер" Margin="16,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="#99FFFFFF" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Style="{StaticResource CaptionButton}" WindowChrome.IsHitTestVisibleInChrome="True" Click="Min_Click" Content="&#xE921;" ToolTip="Свернуть" />
+        <Button Style="{StaticResource CloseButton}" WindowChrome.IsHitTestVisibleInChrome="True" Click="Close_Click" Content="&#xE8BB;" ToolTip="Закрыть" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

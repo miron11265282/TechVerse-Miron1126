@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Версия берётся из игры: web/js/data.js → SG.VERSION
+def webDir = file('../../web')
+def webVersion = {
+    def m = (new File(webDir, 'js/data.js').getText('UTF-8') =~ /SG\.VERSION = '([^']+)'/)
+    m.find() ? m.group(1) : '0.0.0'
+}()
+def v = (webVersion.tokenize('.') + ['0', '0'])[0..2].collect { it as int }
+
+// Ключ подписи: переменные окружения (GitHub Actions) или ../../keys/release.p12
+def keyFile = System.getenv('SG_KEYSTORE') ? file(System.getenv('SG_KEYSTORE')) : file('../../keys/release.p12')
+def keyPass = System.getenv('SG_KEYSTORE_PASSWORD') ?: (file('../../keys/password.txt').exists() ? file('../../keys/password.txt').text.trim() : null)
+
+android {
+    namespace 'com.miron1126.systemgenerator'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.miron1126.systemgenerator'
+        minSdk 24
+        targetSdk 34
+        versionCode v[0] * 10000 + v[1] * 100 + v[2]
+        versionName webVersion
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (keyFile.exists() && keyPass) {
+                storeFile keyFile
+                storeType 'pkcs12'
+                storePassword keyPass
+                keyAlias 'systemgenerator'
+                keyPassword keyPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig(keyFile.exists() && keyPass ? signingConfigs.release : signingConfigs.debug)
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    androidResources {
+        noCompress 'jpg', 'mp3'
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// Игра (папка web/ в корне репозитория) копируется в assets/www перед каждой сборкой.
+def syncWeb = tasks.register('syncWeb', Sync) {
+    from webDir
+    exclude 'assets/wall/4k/**'
+    into 'src/main/assets/www'
+    filesMatching('index.html') {
+        filter { line -> line.replaceAll(/\s*<link rel="manifest"[^>]*>/, '') }
+    }
+}
+tasks.named('preBuild') { dependsOn syncWeb }

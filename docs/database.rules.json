@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "saves": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "data": { ".validate": "newData.isString() && newData.val().length < 4000000" }
+      }
+    },
+    "leaders": {
+      ".read": "auth != null",
+      ".indexOn": ["earned", "lvl", "col"],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['nick', 'lvl', 'earned', 'col']) && newData.child('nick').isString() && newData.child('nick').val().length <= 16 && newData.child('lvl').isNumber() && newData.child('lvl').val() <= 100"
+      }
+    },
+    "pair": {
+      "$code": {
+        ".read": "$code.length === 12",
+        ".write": "auth != null && $code.length === 12 && (!data.exists() || !newData.exists())"
+      }
+    }
+  }
+}

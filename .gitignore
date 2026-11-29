@@ -1,0 +1,31 @@
+# готовые сборки — выкладываются в Releases, а не в git
+dist/
+
+# КЛЮЧ ПОДПИСИ APK — НИКОГДА НЕ ПУБЛИКУЙТЕ
+keys/
+*.p12
+*.jks
+*.keystore
+
+# копии игры, которые сборщики делают сами
+desktop/web/
+android/app/src/main/assets/www/
+
+# Gradle / Android Studio
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
+# прочее
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# первая версия-прототип (OS Drop) — лежит рядом, в репозиторий не входит
+/OS Drop.html

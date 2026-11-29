@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Установка miron1126 TechVerse</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; user-select: none; }
+  body { font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", sans-serif; color: #fff; background: #0a0c14; display: grid; grid-template-columns: 250px 1fr; }
+  .side { position: relative; overflow: hidden; background: radial-gradient(120% 80% at 20% 10%, #1b3a8a, #12082a 60%, #05060c); padding: 28px 24px; display: flex; flex-direction: column; }
+  .side canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .side > * { position: relative; }
+  .logo { width: 72px; height: 72px; filter: drop-shadow(0 8px 24px #6a00ff80); animation: bob 3s ease-in-out infinite; } @keyframes bob { 50% { transform: translateY(-6px); } }
+  .side h1 { font-weight: 300; font-size: 26px; line-height: 1.1; margin: 16px 0 6px; } .side .v { color: #b8c0e0; font-size: 13px; }
+  .steps { margin-top: auto; display: flex; flex-direction: column; gap: 8px; } .steps div { color: #8890b0; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .steps div::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #3a4060; } .steps .on { color: #fff; } .steps .on::before { background: #1ba1e2; box-shadow: 0 0 8px #1ba1e2; } .steps .ok::before { background: #2ed069; }
+  main { padding: 34px 34px 22px; display: flex; flex-direction: column; min-height: 0; }
+  h2 { font-weight: 300; font-size: 28px; margin-bottom: 10px; } p { color: #b8bdcc; margin-bottom: 12px; }
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 6px 0 14px; } .feat div { display: flex; gap: 8px; align-items: center; font-size: 13.5px; } .feat i { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font-style: normal; flex: none; }
+  label.f { display: block; color: #b8bdcc; font-size: 12px; margin: 6px 0 4px; }
+  input[type=text] { width: 100%; padding: 9px 11px; background: #12151f; border: 1px solid #ffffff2a; color: #fff; font: inherit; outline: 0; } input[type=text]:focus { border-color: #1ba1e2; }
+  .chk { display: flex; align-items: center; gap: 10px; margin: 10px 0; cursor: pointer; } .chk input { width: 18px; height: 18px; accent-color: #1ba1e2; }
+  .bar { height: 10px; background: #1a1e2c; margin: 18px 0 8px; overflow: hidden; } .bar b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #1ba1e2, #6a00ff, #d80073); background-size: 200% 100%; animation: flow 2s linear infinite; transition: width .2s; } @keyframes flow { to { background-position: -200% 0; } }
+  .pm { color: #b8bdcc; font-size: 13px; min-height: 20px; } .err { color: #ff6b5a; }
+  .btns { margin-top: auto; display: flex; gap: 10px; justify-content: flex-end; padding-top: 14px; }
+  button { font: 600 14px inherit; padding: 9px 22px; border: 2px solid #fff; background: transparent; color: #fff; cursor: pointer; min-width: 110px; } button:hover { background: #ffffff1a; }
+  button.p { background: #1ba1e2; border-color: #1ba1e2; } button.p:hover { filter: brightness(1.15); } button:disabled { opacity: .4; cursor: default; }
+  .page { display: none; flex-direction: column; flex: 1; min-height: 0; } .page.on { display: flex; animation: in .35s both; } @keyframes in { from { opacity: 0; transform: translateX(16px); } }
+  .ok { font-size: 46px; color: #2ed069; } .note { font-size: 12px; color: #8890b0; }
+</style>
+</head>
+<body>
+<div class="side"><canvas id="cv"></canvas>
+  <svg class="logo" viewBox="0 0 128 128"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="#1ba1e2"/><stop offset=".55" stop-color="#6a00ff"/><stop offset="1" stop-color="#d80073"/></linearGradient></defs><rect width="128" height="128" rx="26" fill="url(#g)"/><rect x="22" y="30" width="62" height="44" rx="5" fill="none" stroke="#fff" stroke-width="7"/><path d="M42 88h22" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="72" y="46" width="34" height="56" rx="7" fill="#fff"/><rect x="78" y="53" width="22" height="36" rx="2" fill="#6a00ff"/><path d="M98 14l4.5 11 11 4.5-11 4.5-4.5 11-4.5-11-11-4.5 11-4.5z" fill="#ffd24a"/></svg>
+  <h1>miron1126 TechVerse</h1><div class="v" id="ver">версия …</div>
+  <div class="steps"><div data-s="0" class="on">Добро пожаловать</div><div data-s="1">Параметры</div><div data-s="2">Установка</div><div data-s="3">Готово</div></div>
+</div>
+<main>
+  <section class="page on" data-p="0">
+    <h2>Добро пожаловать!</h2>
+    <p id="welcome">Мастер установит игру miron1126 TechVerse на этот компьютер.</p>
+    <div class="feat">
+      <div><i style="background:#1ba1e2">▣</i>515 систем и оболочек</div><div><i style="background:#6a00ff">♫</i>Звуки и музыка систем</div>
+      <div><i style="background:#d80073">★</i>20 игр в аркаде</div><div><i style="background:#60a917">☁</i>Облачные сохранения</div>
+      <div><i style="background:#fa6800">◆</i>13 оценщиков-мини-игр</div><div><i style="background:#00aba9">✦</i>7 стилей интерфейса</div>
+    </div>
+    <p class="note">Права администратора не нужны: игра ставится только для тебя. Сохранения не трогаются — их можно переносить кодом или через облако.</p>
+    <div class="btns"><button onclick="quit()">Отмена</button><button class="p" onclick="go(1)">Далее</button></div>
+  </section>
+  <section class="page" data-p="1">
+    <h2>Куда установить</h2>
+    <label class="f">Папка установки</label><input type="text" id="dir" spellcheck="false">
+    <p class="note" id="size" style="margin-top:6px"></p>
+    <label class="chk"><input type="checkbox" id="desk" checked> Ярлык на рабочем столе</label>
+    <label class="chk"><input type="checkbox" id="start" checked> Ярлык в меню «Пуск»</label>
+    <label class="chk"><input type="checkbox" id="run" checked> Запустить игру после установки</label>
+    <div class="btns"><button onclick="go(0)">Назад</button><button class="p" id="inst" onclick="doInstall()">Установить</button></div>
+  </section>
+  <section class="page" data-p="2">
+    <h2>Установка…</h2>
+    <p>Копирую игру и создаю ярлыки. Это займёт несколько секунд.</p>
+    <div class="bar"><b id="bar"></b></div><div class="pm" id="pm"></div>
+    <div class="btns"><button id="back2" onclick="go(1)" style="display:none">Назад</button></div>
+  </section>
+  <section class="page" data-p="3">
+    <div class="ok">✔</div><h2>Готово!</h2>
+    <p>miron1126 TechVerse установлен. Ярлык — на рабочем столе и в меню «Пуск». Удалить игру можно в «Параметры → Приложения».</p>
+    <p class="note">Совет: в игре нажми «/» — поиск по всем системам, а «?» — справка.</p>
+    <div class="btns"><button class="p" onclick="finish(document.getElementById('run').checked)">Готово</button></div>
+  </section>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let info = null;
+function go(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', +p.dataset.p === n));
+  document.querySelectorAll('.steps div').forEach(s => { s.classList.toggle('on', +s.dataset.s === n); s.classList.toggle('ok', +s.dataset.s < n); });
+}
+async function boot() {
+  try { info = await window.setupInfo(); } catch (e) { info = { version: '?', dir: '', sizeMB: 0, installed: '' }; }
+  $('ver').textContent = 'версия ' + info.version + (info.arch === 'arm64' ? ' · ARM64' : ' · x64');
+  $('dir').value = info.dir; $('size').textContent = 'Понадобится около ' + Math.round(info.sizeMB * 1.05) + ' МБ на диске.';
+  if (info.installed) { $('welcome').textContent = 'Уже установлена версия ' + info.installed + '. Мастер обновит её до ' + info.version + ' — прогресс сохранится.'; $('inst').textContent = 'Обновить'; }
+}
+async function doInstall() {
+  const o = { dir: $('dir').value.trim(), desktop: $('desk').checked, startMenu: $('start').checked, launch: $('run').checked };
+  go(2); $('pm').classList.remove('err'); $('back2').style.display = 'none'; $('bar').style.width = '0';
+  await window.startInstall(JSON.stringify(o));
+  const tick = async () => {
+    const p = await window.getProgress(); $('bar').style.width = p.p + '%'; $('pm').textContent = p.msg || '';
+    if (p.done) { if (p.err) { $('pm').textContent = 'Ошибка: ' + p.err; $('pm').classList.add('err'); $('back2').style.display = ''; } else setTimeout(() => go(3), 400); return; }
+    setTimeout(tick, 120);
+  };
+  tick();
+}
+// фон: звёзды и падающие «плитки»
+(() => { const c = $('cv'), x = c.getContext('2d'); let W, H; const fit = () => { W = c.width = c.clientWidth * 2; H = c.height = c.clientHeight * 2; }; fit(); addEventListener('resize', fit);
+  const cols = ['#1ba1e2', '#6a00ff', '#d80073', '#60a917', '#fa6800', '#00aba9'], P = [...Array(26)].map(() => ({ x: Math.random(), y: Math.random(), s: 8 + Math.random() * 18, v: .02 + Math.random() * .05, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6 }));
+  const f = t => { x.clearRect(0, 0, W, H); P.forEach(p => { p.y -= p.v / 60; if (p.y < -.05) { p.y = 1.05; p.x = Math.random(); } x.globalAlpha = .18 + .1 * Math.sin(t / 900 + p.a); x.fillStyle = p.c; x.fillRect(p.x * W, p.y * H, p.s * 2, p.s * 2); }); x.globalAlpha = 1; requestAnimationFrame(f); }; requestAnimationFrame(f); })();
+document.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = document.querySelector('.page.on button.p'); if (b) b.click(); } if (e.key === 'Escape' && !document.querySelector('.page[data-p="2"].on')) quit(); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+boot();
+</script>
+</body>
+</html>

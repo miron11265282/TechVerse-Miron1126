@@ -1,0 +1,85 @@
+name: Сборка exe и apk
+
+# Тег вида v2.0.0 → сборка и релиз с файлами. Вручную: Actions → «Сборка exe и apk» → Run workflow.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Инструменты для значков и подписи
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          pip install pillow cryptography
+
+      - name: Ключ подписи APK из секретов
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            mkdir -p keys
+            echo "$KEYSTORE_BASE64" | base64 -d > keys/release.p12
+            printf '%s\n' "$KEYSTORE_PASSWORD" > keys/password.txt
+          else
+            echo "::warning::Секреты ANDROID_KEYSTORE_BASE64 и ANDROID_KEYSTORE_PASSWORD не заданы — APK будет подписан временным ключом и не обновит уже установленную версию."
+          fi
+
+      - name: Windows exe (x64 и ARM64)
+        run: bash tools/build_exe.sh
+
+      - name: Android apk
+        run: python3 tools/build_apk.py
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: C# лаунчер (WPF)
+        continue-on-error: true
+        run: |
+          dotnet publish launcher/SystemGenerator.Launcher.csproj -c Release -r win-x64 --self-contained false -o build/launcher
+          cp build/launcher/SystemGeneratorLauncher.exe dist/SystemGeneratorLauncher.exe
+
+      - name: Проверка сборок
+        run: |
+          python3 tools/verify_exe.py dist/*-windows-x64.exe dist/*-windows-arm64.exe
+          python3 tools/verify_apk.py dist/*-android.apk > verify-apk.txt || (cat verify-apk.txt; exit 1)
+          tail -n 1 verify-apk.txt
+          cd dist && sha256sum *.exe *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SystemGenerator
+          path: |
+            dist/*.exe
+            dist/*.apk
+            dist/SHA256SUMS.txt
+
+      - name: Релиз
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.exe
+            dist/*.apk
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
