@@ -1,3 +1,5 @@
+<a href="https://miron11265282.github.io/TechVerse-Miron1126/"><img src=".github/media/banner.jpg" alt="TechVerse" width="100%"></a>
+
 # miron1126 TechVerse
 
 **Открывай кейсы с операционными системами, запускай их и зарабатывай.**
