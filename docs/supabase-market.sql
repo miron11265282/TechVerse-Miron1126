@@ -1,3 +1,4 @@
+-- УСТАРЕЛО: TechVerse теперь в общем проекте Supabase, таблицы tv_* — см. MironHub/supabase/migrations/055_techverse.sql.
 -- System Generator: рынок игроков, подарки и чат. Вставь ВЕСЬ файл в SQL Editor и нажми Run (можно запускать повторно).
 
 create table if not exists public.market (

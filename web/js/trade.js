@@ -44,24 +44,24 @@ const clean = x => { const o = JSON.parse(JSON.stringify(x)); delete o.isNew; de
 
 /* ---------- сервер ---------- */
 const sb = (p, o = {}) => C.sb(p, Object.assign({ auth: true }, o));
-const rpc = (fn, body) => sb('/rest/v1/rpc/' + fn, { method: 'POST', body });
+const rpc = (fn, body) => sb('/rest/v1/rpc/tv_' + fn, { method: 'POST', body });
 T.ready = () => C.supabase && C.supabase() && !!C.sess;
 T.load = async () => {
-  let q = '/rest/v1/market?status=eq.open&select=*&limit=120';
+  let q = '/rest/v1/tv_market?status=eq.open&select=*&limit=120';
   if (T.world) q += '&world=eq.' + T.world;
   if (T.q) q += '&name=ilike.' + encodeURIComponent('*' + T.q.replace(/[*,()]/g, '') + '*');
   q += T.sort === 'cheap' ? '&order=price.asc' : T.sort === 'exp' ? '&order=price.desc' : '&order=created_at.desc';
   T.list = await sb(q) || [];
 };
-T.mine = () => sb(`/rest/v1/market?seller=eq.${C.sess.uid}&select=*&order=created_at.desc&limit=60`);
-T.feed = () => sb('/rest/v1/market?status=eq.sold&select=id,name,rar,kind,world,price,seller_nick,buyer_nick,sold_at,item&order=sold_at.desc&limit=40');
-T.avg = async iid => { const r = await sb(`/rest/v1/market?iid=eq.${encodeURIComponent(iid)}&status=eq.sold&select=price&order=sold_at.desc&limit=20`) || []; return r.length ? { n: r.length, avg: Math.round(r.reduce((s, x) => s + +x.price, 0) / r.length) } : null; };
+T.mine = () => sb(`/rest/v1/tv_market?seller=eq.${C.sess.uid}&select=*&order=created_at.desc&limit=60`);
+T.feed = () => sb('/rest/v1/tv_market?status=eq.sold&select=id,name,rar,kind,world,price,seller_nick,buyer_nick,sold_at,item&order=sold_at.desc&limit=40');
+T.avg = async iid => { const r = await sb(`/rest/v1/tv_market?iid=eq.${encodeURIComponent(iid)}&status=eq.sold&select=price&order=sold_at.desc&limit=20`) || []; return r.length ? { n: r.length, avg: Math.round(r.reduce((s, x) => s + +x.price, 0) / r.length) } : null; };
 
 T.sell = async (kind, x, price) => {
   const k = K[kind], it = k.it(x); price = Math.round(price);
   if (!(price >= 1 && price <= 1e12)) throw new Error('Неверная цена');
   if (!k.take(x)) throw new Error('Предмет не найден');
-  try { await sb('/rest/v1/market', { method: 'POST', prefer: 'return=minimal', body: { seller: C.sess.uid, seller_nick: String(S().nick).slice(0, 16), world: k.w, kind, iid: kind === 'pc' ? 'pc:' + pcRar(x) : x.id, name: String(it.name).slice(0, 80), rar: it.r, item: clean(x), price } }); }
+  try { await sb('/rest/v1/tv_market', { method: 'POST', prefer: 'return=minimal', body: { seller: C.sess.uid, seller_nick: String(S().nick).slice(0, 16), world: k.w, kind, iid: kind === 'pc' ? 'pc:' + pcRar(x) : x.id, name: String(it.name).slice(0, 80), rar: it.r, item: clean(x), price } }); }
   catch (e) { k.give(clean(x)); throw e; }
   S().st.tradeListed = (S().st.tradeListed || 0) + 1; SG.checkAch && SG.checkAch();
 };
@@ -96,8 +96,8 @@ T.gift = async (nick, kind, x, m, note) => {
   catch (e) { if (x) k.give(item); if (m) wk.add(m); throw new Error(/nick_not_found/.test(e.message) ? 'Игрок с таким ником не найден (он должен хоть раз войти в аккаунт)' : /self_gift/.test(e.message) ? 'Себе дарить нельзя' : e.message); }
   SG.save(); C.upload && C.upload();
 };
-T.chatLoad = () => sb('/rest/v1/chat?select=nick,text,created_at,uid&order=created_at.desc&limit=60');
-T.chatSend = text => sb('/rest/v1/chat', { method: 'POST', prefer: 'return=minimal', body: { uid: C.sess.uid, nick: String(S().nick).slice(0, 16), text: text.slice(0, 200) } });
+T.chatLoad = () => sb('/rest/v1/tv_chat?select=nick,text,created_at,uid&order=created_at.desc&limit=60');
+T.chatSend = text => sb('/rest/v1/tv_chat', { method: 'POST', prefer: 'return=minimal', body: { uid: C.sess.uid, nick: String(S().nick).slice(0, 16), text: text.slice(0, 200) } });
 
 // раз в 40 секунд забираем выручку и подарки
 setInterval(() => { if (T.ready() && !document.hidden) T.claim(true); }, 40000);

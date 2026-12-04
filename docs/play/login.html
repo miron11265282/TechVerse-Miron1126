@@ -43,7 +43,7 @@
   const done = async j => {
     if (SB) j = { idToken: j.access_token, refreshToken: j.refresh_token };
     if (pair && /^[A-Z0-9]{12}$/.test(pair) && SB) {
-      await sbf('/rest/v1/pair?on_conflict=code', { code: pair, rt: j.refreshToken, t: Date.now() }, j.idToken, 'resolution=merge-duplicates,return=minimal');
+      await sbf('/rest/v1/tv_pair?on_conflict=code', { code: pair, rt: j.refreshToken, t: Date.now() }, j.idToken, 'resolution=merge-duplicates,return=minimal');
       $('card').innerHTML = '<p class="ok">Готово! Вернись в игру — вход выполнится сам.</p><p class="sub" style="text-align:center;margin-top:8px">Эту вкладку можно закрыть.</p>';
     } else if (pair && /^[A-Z0-9]{12}$/.test(pair)) {
       const r = await fetch(C.databaseURL.replace(/\/$/, '') + '/pair/' + pair + '.json?auth=' + encodeURIComponent(j.idToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rt: j.refreshToken, t: Date.now() }) });

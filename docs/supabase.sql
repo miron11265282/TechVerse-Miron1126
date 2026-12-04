@@ -1,3 +1,4 @@
+-- УСТАРЕЛО: TechVerse теперь в общем проекте Supabase, таблицы tv_* — см. MironHub/supabase/migrations/055_techverse.sql.
 -- System Generator: таблицы для Supabase. Вставь ВЕСЬ этот файл в SQL Editor и нажми Run.
 -- сохранения: каждый видит и меняет только своё
 create table if not exists public.saves (
