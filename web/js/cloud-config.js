@@ -4,8 +4,8 @@
 window.SG = window.SG || {};
 SG.CLOUD_CONFIG = {
   // ВАРИАНТ 1 (рекомендуется) — Supabase, инструкция в docs/SUPABASE.md. Если заполнено, Firebase не используется.
-  supabaseUrl: 'https://oridtoghhmcgapevyrzw.supabase.co',     // Supabase → Project Settings → API → Project URL, например https://abcd1234.supabase.co
-  supabaseKey: 'sb_publishable_tC_bVGZZA0LdOKEqXxZNMg_tXGAN2Kp',     // там же: публичный ключ anon / publishable (НЕ service_role!)
+  supabaseUrl: 'https://zzpppkjjajuexqupcvbw.supabase.co',     // Supabase → Project Settings → API → Project URL, например https://abcd1234.supabase.co
+  supabaseKey: 'sb_publishable_tH5659YT99mhzk0edJhu5w_YUxSiD9r',     // там же: публичный ключ anon / publishable (НЕ service_role!)
   // ВАРИАНТ 2 — Firebase, инструкция в docs/CLOUD.md
   apiKey: '',          // Firebase → Настройки проекта → Общие → «Ключ веб-API»
   databaseURL: '',     // Realtime Database, например https://my-sysgen-default-rtdb.europe-west1.firebasedatabase.app

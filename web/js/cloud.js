@@ -67,11 +67,11 @@ const sbTable = { saves: 'uid', leaders: 'uid', pair: 'code' };
 const db = async (path, method = 'GET', body, auth = true) => {
   if (SB()) { const [tp, qs] = path.split('?'), [t, id] = tp.split('/'), key = sbTable[t]; if (!key) throw new Error('Неизвестная таблица ' + t);
     if (!id) { const by = ((qs || '').match(/orderBy="(\w+)"/) || [])[1] || 'earned', n = +((qs || '').match(/limitToLast=(\d+)/) || [])[1] || 50;
-      const rows = await sb(`/rest/v1/${t}?select=*&order=${by}.desc&limit=${n}`, { auth }); const o = {}; (rows || []).forEach(r => o[r[key]] = r); return o; }
+      const rows = await sb(`/rest/v1/tv_${t}?select=*&order=${by}.desc&limit=${n}`, { auth }); const o = {}; (rows || []).forEach(r => o[r[key]] = r); return o; }
     const f = `${key}=eq.${encodeURIComponent(id)}`;
-    if (method === 'GET') { const rows = await sb(`/rest/v1/${t}?${f}&select=*`, { auth }); return rows && rows[0] || null; }
-    if (method === 'DELETE') { await sb(`/rest/v1/${t}?${f}`, { method: 'DELETE', auth }); return null; }
-    await sb(`/rest/v1/${t}?on_conflict=${key}`, { method: 'POST', auth, prefer: 'resolution=merge-duplicates,return=minimal', body: Object.assign({ [key]: id }, body) }); return null; }
+    if (method === 'GET') { const rows = await sb(`/rest/v1/tv_${t}?${f}&select=*`, { auth }); return rows && rows[0] || null; }
+    if (method === 'DELETE') { await sb(`/rest/v1/tv_${t}?${f}`, { method: 'DELETE', auth }); return null; }
+    await sb(`/rest/v1/tv_${t}?on_conflict=${key}`, { method: 'POST', auth, prefer: 'resolution=merge-duplicates,return=minimal', body: Object.assign({ [key]: id }, body) }); return null; }
   let url = CFG().databaseURL.replace(/\/$/, '') + '/' + path + '.json';
   if (auth) url += (url.includes('?') ? '&' : '?') + 'auth=' + encodeURIComponent(await token());
   const r = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, keepalive: method === 'PUT' && JSON.stringify(body || '').length < 60000 });
